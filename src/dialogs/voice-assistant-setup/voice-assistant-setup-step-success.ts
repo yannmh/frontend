@@ -63,7 +63,7 @@ export class HaVoiceAssistantSetupStepSuccess extends LitElement {
           oldHass.states[this.assistConfiguration.pipeline_entity_id];
         const newState =
           this.hass.states[this.assistConfiguration.pipeline_entity_id];
-        if (oldState.state !== newState.state) {
+        if (oldState?.state !== newState?.state) {
           this._setTtsSettings();
         }
       }
@@ -214,8 +214,14 @@ export class HaVoiceAssistantSetupStepSuccess extends LitElement {
       return [undefined, undefined];
     }
 
-    const pipelineName =
-      this.hass.states[this.assistConfiguration?.pipeline_entity_id].state;
+    const pipelineState =
+      this.hass.states[this.assistConfiguration?.pipeline_entity_id];
+
+    if (!pipelineState) {
+      return [undefined, undefined];
+    }
+
+    const pipelineName = pipelineState.state;
 
     const pipelines = await listAssistPipelines(this.hass);
 

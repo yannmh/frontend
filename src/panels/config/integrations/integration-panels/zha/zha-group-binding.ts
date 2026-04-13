@@ -55,36 +55,36 @@ export class ZHAGroupBindingControl extends LitElement {
 
   protected render(): TemplateResult {
     return html`
-        <ha-card class="content">
-          <div class="command-picker">
-            <ha-select
-              .label=${this.hass!.localize(
-                "ui.panel.config.zha.group_binding.group_picker_label"
-              )}
-              class="menu"
-              .value=${String(this._bindTargetIndex)}
-              @selected=${this._bindTargetIndexChanged}
-              @closed=${stopPropagation}
-              fixedMenuPosition
-              naturalMenuWidth
-            >
-              ${this.groups.map(
-                (group, idx) =>
-                  html`<ha-list-item .value=${String(idx)}
-                    >${group.name}</ha-list-item
-                  > `
-              )}
-            </ha-select>
-          </div>
-          <div class="command-picker">
-            <zha-clusters-data-table
-              .hass=${this.hass}
-              .clusters=${this._clusters}
-              @selection-changed=${this._handleClusterSelectionChanged}
-              class="menu"
-            ></zha-clusters-data-table>
-          </div>
-          <div class="card-actions">
+      <ha-card class="content">
+        <div class="command-picker">
+          <ha-select
+            .label=${this.hass!.localize(
+              "ui.panel.config.zha.group_binding.group_picker_label"
+            )}
+            class="menu"
+            .value=${String(this._bindTargetIndex)}
+            @selected=${this._bindTargetIndexChanged}
+            @closed=${stopPropagation}
+            fixedMenuPosition
+            naturalMenuWidth
+          >
+            ${this.groups.map(
+              (group, idx) =>
+                html`<ha-list-item .value=${String(idx)}
+                  >${group.name}</ha-list-item
+                > `
+            )}
+          </ha-select>
+        </div>
+        <div class="command-picker">
+          <zha-clusters-data-table
+            .hass=${this.hass}
+            .clusters=${this._clusters}
+            @selection-changed=${this._handleClusterSelectionChanged}
+            class="menu"
+          ></zha-clusters-data-table>
+        </div>
+        <div class="card-actions">
           <ha-progress-button
             @click=${this._onUnbindGroupClick}
             .disabled=${!this._canBind || this._bindingOperationInProgress}
@@ -95,17 +95,16 @@ export class ZHAGroupBindingControl extends LitElement {
               "ui.panel.config.zha.group_binding.unbind_button_label"
             )}
           </ha-progress-button>
-              <ha-progress-button
-                      @click=${this._onBindGroupClick}
-                      .disabled=${!this._canBind || this._bindingOperationInProgress}
-              >
-                  ${this.hass!.localize(
-                    "ui.panel.config.zha.group_binding.bind_button_label"
-                  )}
-              </ha-progress-button>
-          </div>
-        </ha-card>
-      </ha-config-section>
+          <ha-progress-button
+            @click=${this._onBindGroupClick}
+            .disabled=${!this._canBind || this._bindingOperationInProgress}
+          >
+            ${this.hass!.localize(
+              "ui.panel.config.zha.group_binding.bind_button_label"
+            )}
+          </ha-progress-button>
+        </div>
+      </ha-card>
     `;
   }
 
