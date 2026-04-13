@@ -8,26 +8,28 @@ export const computeGroupEntitiesState = (states: HassEntity[]): string => {
     return UNAVAILABLE;
   }
 
-  const validState = states.filter((stateObj) => isUnavailableState(stateObj));
+  const validStates = states.filter(
+    (stateObj) => !isUnavailableState(stateObj.state)
+  );
 
-  if (!validState) {
+  if (!validStates.length) {
     return UNAVAILABLE;
   }
 
-  // Use the first state to determine the domain
+  // Use the first valid state to determine the domain
   // This assumes all states in the group have the same domain
-  const domain = computeStateDomain(states[0]);
+  const domain = computeStateDomain(validStates[0]);
 
   if (domain === "cover") {
     for (const s of ["opening", "closing", "open"]) {
-      if (states.some((stateObj) => stateObj.state === s)) {
+      if (validStates.some((stateObj) => stateObj.state === s)) {
         return s;
       }
     }
     return "closed";
   }
 
-  if (states.some((stateObj) => stateObj.state === "on")) {
+  if (validStates.some((stateObj) => stateObj.state === "on")) {
     return "on";
   }
   return "off";
